@@ -45,7 +45,8 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+      @media (max-width: 700px) { html { scroll-padding-top: 210px; } }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { transition: none !important; animation: none !important; }
@@ -701,6 +702,24 @@
 
     <script>
       document.documentElement.classList.add('reveal-on');
+
+      /* ---------- 固定メニューに隠れないよう、アンカーの着地位置を調整 ---------- */
+      (function () {
+        var nav = document.querySelector('nav.local');
+        if (!nav) return;
+        var timer = null;
+        function fit() {
+          var h = nav.getBoundingClientRect().height;
+          document.documentElement.style.scrollPaddingTop = Math.ceil(h) + 16 + 'px';
+        }
+        fit();
+        window.addEventListener('load', fit);
+        window.addEventListener('resize', function () {
+          clearTimeout(timer);
+          timer = setTimeout(fit, 120);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      })();
 
       /* ---------- 108段カウンター ---------- */
       (function () {

@@ -378,14 +378,21 @@
       .quiz-q{margin:16px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
       .quiz-q button{margin:4px 6px 4px 0;border:1px solid var(--line);background:var(--bg-soft);border-radius:999px;padding:8px 14px;cursor:pointer}
       .bell-wrap{text-align:center;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden}
-      .bell-btn{font-size:3.2rem;background:none;border:none;cursor:pointer;line-height:1}
+      .bell-btn{background:none;border:none;cursor:pointer;line-height:1;padding:6px 10px}
+      .bell-btn svg{display:block;width:118px;height:auto;margin:0 auto;transform-origin:50% 5%}
+      .bell-btn.swing svg{animation:bellswing 3s ease-in-out}
+      @keyframes bellswing{0%{transform:rotate(0)}12%{transform:rotate(2.4deg)}30%{transform:rotate(-1.9deg)}48%{transform:rotate(1.2deg)}66%{transform:rotate(-.6deg)}100%{transform:rotate(0)}}
       .ripple{position:absolute;left:50%;top:50%;width:20px;height:20px;border:2px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%);animation:rip 1.6s ease-out forwards;pointer-events:none}
       @keyframes rip{to{width:220px;height:220px;opacity:0}}
       .juzu-card{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 14px 16px;text-align:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;z-index:1}
       .juzu-card:active{transform:scale(.99)}
-      .juzu-beads{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:8px 2px 4px;pointer-events:none}
-      .juzu-beads span{flex:none;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #4a5878, var(--indigo-deep));box-shadow:inset 0 -2px 3px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}
-      .juzu-beads span.gone{opacity:0;transform:scale(.2)}
+      .juzu-coil{width:min(100%,380px);margin:2px auto 0;padding:4px 0 2px;pointer-events:none;position:relative}
+      .juzu-coil svg{display:block;width:100%;height:auto;overflow:visible}
+      .juzu-namu{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(1.25rem,5.6vw,1.8rem);letter-spacing:.3em;text-indent:.3em;color:#dcbc66;text-shadow:0 1px 12px rgba(16,12,4,.7),0 0 26px rgba(220,188,102,.35);opacity:0;pointer-events:none;white-space:nowrap;z-index:2}
+      .juzu-namu.show{animation:namuFloat 1.3s ease forwards}
+      @keyframes namuFloat{0%{opacity:0;transform:translate(-50%,-34%)}22%{opacity:1}68%{opacity:.95}100%{opacity:0;transform:translate(-50%,-78%)}}
+      .juzu-coil circle.bead{transition:opacity .35s ease,transform .35s ease;transform-box:fill-box;transform-origin:center}
+      .juzu-coil circle.bead.gone{opacity:0;transform:scale(.15)}
       .juzu-remain{margin:4px 0 0;font-size:.9rem;color:var(--ink-soft)}
       .juzu-reset{margin-top:12px}
       .juzu-hint{margin:8px 0 0;font-size:.9rem;color:var(--ink-soft)}
@@ -470,7 +477,6 @@
       .buddha-grid button { border-radius: 6px; }
       .buddha-grid button:hover, .buddha-grid button[aria-pressed="true"] { border-color: var(--gold-soft); }
       /* 仕掛け類を周りに溶け込ませる */
-      .juzu-beads span { background: radial-gradient(circle at 35% 30%, #5a5340, #2c2a20); }
       .juzu-card { box-shadow: none; }
       .bell-btn { font-size: 2.3rem; opacity: .92; }
       .bell-wrap { box-shadow: none; }
@@ -585,7 +591,7 @@
           <button type="button" data-g="0" aria-pressed="true">1 お清めのお塩</button><button type="button" data-g="1" aria-pressed="false">2 108段</button><button type="button" data-g="2" aria-pressed="false">3 境内の石仏</button><button type="button" data-g="3" aria-pressed="false">4 本堂（ご本尊様・お主さん）</button></div>
           <p id="guideText">階段のふもとで、お塩で手を清めます。水ではなく塩で清めるのが大乗院の習わしです。</p>
           <button type="button" class="btn" id="guideNext" style="margin-top:10px">次へ進む</button></div>
-        <div class="bell-wrap" style="margin-top:16px"><h3 class="mincho">梵鐘をひとつ</h3><p style="color:var(--ink-soft);font-size:.92rem">鐘をタップすると、小さな音が鳴ります。</p><button type="button" class="bell-btn" id="bellBtn" aria-label="鐘を鳴らす">🔔</button><p id="bellMsg" style="min-height:1.6em"></p></div>
+        <div class="bell-wrap" style="margin-top:16px"><h3 class="mincho">梵鐘をひとつ</h3><p style="color:var(--ink-soft);font-size:.92rem">鐘をタップすると、梵鐘の音が響きます。</p><button type="button" class="bell-btn" id="bellBtn" aria-label="梵鐘を鳴らす"><svg viewBox="0 0 160 198" role="img" aria-label="梵鐘（釣鐘）"><defs><linearGradient id="bellBronze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c2921"/><stop offset=".27" stop-color="#5a5138"/><stop offset=".5" stop-color="#84713f"/><stop offset=".73" stop-color="#4d4630"/><stop offset="1" stop-color="#23201a"/></linearGradient><radialGradient id="bellSeat" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#b08e4c"/><stop offset=".68" stop-color="#6f5b2c"/><stop offset="1" stop-color="#42351b"/></radialGradient></defs><rect x="12" y="6" width="136" height="11" rx="3" fill="#2a2016"/><rect x="12" y="6" width="136" height="3.5" rx="1.75" fill="#4c3a24"/><path d="M80 17c-9.5 0-14 6.2-14 11.4 0 4.4 3.2 7.6 6.6 8.6-1.2-5.4.8-11.6 7.4-11.6s8.6 6.2 7.4 11.6c3.4-1 6.6-4.2 6.6-8.6C94 23.2 89.5 17 80 17Z" fill="url(#bellBronze)" stroke="#171410" stroke-width="1.1"/><rect x="73.5" y="35" width="13" height="9" fill="#38331f"/><path d="M80 42c-16.5 0-24.5 10-26.6 22.5C50.6 82 47.6 108 43.6 132c-2 12.4-6 22.8-12.4 30.8h97.6c-6.4-8-10.4-18.4-12.4-30.8-4-24-7-50-9.8-67.5C104.5 52 96.5 42 80 42Z" fill="url(#bellBronze)" stroke="#15130e" stroke-width="1.4"/><path d="M52.6 71Q80 62.5 107.4 71" fill="none" stroke="#211c12" stroke-width="3.4" opacity=".55"/><path d="M51.4 77.5Q80 69 108.6 77.5" fill="none" stroke="#c9ab5e" stroke-width="1" opacity=".35"/><g fill="#77663a" stroke="#241e10" stroke-width=".7"><circle cx="60" cy="90" r="2.7"/><circle cx="71" cy="87.5" r="2.7"/><circle cx="82" cy="87" r="2.7"/><circle cx="93" cy="87.5" r="2.7"/><circle cx="102" cy="90" r="2.7"/><circle cx="58.5" cy="103" r="2.7"/><circle cx="69.5" cy="100.5" r="2.7"/><circle cx="80.5" cy="100" r="2.7"/><circle cx="91.5" cy="100.5" r="2.7"/><circle cx="101.5" cy="103" r="2.7"/></g><path d="M42 146Q80 157 118 146" fill="none" stroke="#211c12" stroke-width="3" opacity=".5"/><circle cx="80" cy="126" r="11.5" fill="url(#bellSeat)" stroke="#211a0e" stroke-width="1.2"/><circle cx="80" cy="126" r="5" fill="#57451f" stroke="#211a0e" stroke-width=".8"/><path d="M31.2 162.8Q80 175 128.8 162.8" fill="none" stroke="#15130e" stroke-width="2"/><path d="M35 168Q80 179 125 168" fill="none" stroke="#97803c" stroke-width="1" opacity=".5"/></svg></button><p id="bellMsg" style="min-height:1.6em"></p></div>
       </section>
 
       <section aria-label="はじめに">
@@ -727,8 +733,8 @@
               <li><div class="num">12<small>メートル</small></div><div class="lbl">大数珠の全長</div></li>
             </ul>
             <div class="juzu-card" id="juzuCard" role="button" tabindex="0" aria-label="大数珠をまわす" style="margin-top:18px">
-              <div class="juzu-beads" id="juzuBeads" aria-hidden="true"></div>
-              <p class="juzu-hint">このカードをタップすると、珠が1つずつ消えていきます</p>
+              <div class="juzu-coil" id="juzuBeads" aria-hidden="true"></div>
+              <p class="juzu-hint">このカードをタップすると、外の輪から珠が1つずつ消えていきます</p>
               <p class="juzu-count">南無阿弥陀仏 <strong id="juzuCount">0</strong> 回 ／ 384珠で満行 <span id="juzuDone" style="color:var(--vermillion);font-weight:700"></span></p>
               <p class="juzu-remain">残り <span id="juzuRemain">384</span> 珠</p>
               <button type="button" class="btn gold juzu-reset" id="juzuReset" hidden>もう一度はじめる</button>
@@ -1264,16 +1270,92 @@
         function setG(i){gi=i; gt.textContent=gTexts[i]; gBtns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});}
         gBtns.forEach(function(b){b.addEventListener('click',function(){setG(+b.dataset.g);});});
         var gn=document.getElementById('guideNext'); if(gn) gn.addEventListener('click',function(){setG((gi+1)%4);});
-        // bell WebAudio quiet
+        // bell: 梵鐘の合成音（低い基音＋非整数倍音、長い減衰）
         var bell=document.getElementById('bellBtn');
-        if(bell) bell.addEventListener('click',function(){ try{ var ctx=new (window.AudioContext||window.webkitAudioContext)(); var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=660; o.type='sine'; g.gain.setValueAtTime(0.12,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+2.2); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+2.3);}catch(e){} var r=document.createElement('span'); r.className='ripple'; bell.parentElement.appendChild(r); setTimeout(function(){r.remove();},1700); document.getElementById('bellMsg').textContent='ゴーン… 静かな音が響きました。'; });
-        // juzu: 384 beads, one disappears per tap, restartable
+        var bellCtx=null;
+        function ringBonsho(){
+          var AC=window.AudioContext||window.webkitAudioContext;
+          if(!AC) return;
+          if(!bellCtx) bellCtx=new AC();
+          if(bellCtx.state==='suspended') bellCtx.resume();
+          var t=bellCtx.currentTime;
+          var master=bellCtx.createGain();
+          master.gain.value=0.42;
+          master.connect(bellCtx.destination);
+          var base=118; // 基音（Hz）
+          var partials=[
+            {r:0.5,   g:0.20, d:10.0}, // 低い唸り
+            {r:1.0,   g:0.55, d:9.0},  // 基音
+            {r:1.004, g:0.28, d:8.0},  // うなり（わずかな Detune）
+            {r:2.02,  g:0.32, d:6.5},
+            {r:2.74,  g:0.24, d:5.0},
+            {r:3.76,  g:0.16, d:3.6},
+            {r:5.40,  g:0.10, d:2.4}
+          ];
+          partials.forEach(function(p){
+            var o=bellCtx.createOscillator(), g=bellCtx.createGain();
+            o.type='sine';
+            o.frequency.value=base*p.r;
+            g.gain.setValueAtTime(0.0001,t);
+            g.gain.exponentialRampToValueAtTime(p.g,t+0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001,t+p.d);
+            o.connect(g); g.connect(master);
+            o.start(t); o.stop(t+p.d+0.1);
+          });
+          // 打ち始めの一瞬だけの金属的な響き
+          var o2=bellCtx.createOscillator(), g2=bellCtx.createGain();
+          o2.type='triangle'; o2.frequency.value=base*7.9;
+          g2.gain.setValueAtTime(0.05,t);
+          g2.gain.exponentialRampToValueAtTime(0.0001,t+0.35);
+          o2.connect(g2); g2.connect(master);
+          o2.start(t); o2.stop(t+0.4);
+        }
+        if(bell) bell.addEventListener('click',function(){ try{ ringBonsho(); }catch(e){} bell.classList.remove('swing'); void bell.offsetWidth; bell.classList.add('swing'); var r=document.createElement('span'); r.className='ripple'; bell.parentElement.appendChild(r); setTimeout(function(){r.remove();},1700); document.getElementById('bellMsg').textContent='ゴーン… 深く静かな音が響きました。'; });
+        // juzu: 384 beads in concentric coils (outer ring first), one disappears per tap, restartable
         var JUZU_TOTAL=384;
-        var jc=0, jCard=document.getElementById('juzuCard'), jBeads=document.getElementById('juzuBeads'), jCount=document.getElementById('juzuCount'), jRemain=document.getElementById('juzuRemain'), jDone=document.getElementById('juzuDone'), jReset=document.getElementById('juzuReset'), jSpans=[];
+        var jc=0, jCard=document.getElementById('juzuCard'), jBeads=document.getElementById('juzuBeads'), jCount=document.getElementById('juzuCount'), jRemain=document.getElementById('juzuRemain'), jDone=document.getElementById('juzuDone'), jReset=document.getElementById('juzuReset'), jSpans=[], jNamu=null;
+        var JUZU_RINGS=[{r:184,n:99},{r:158,n:85},{r:132,n:71},{r:106,n:57},{r:80,n:43},{r:54,n:29}];
         function juzuBuild(){
           if(!jBeads) return;
           jBeads.innerHTML=''; jSpans=[];
-          for(var i=0;i<JUZU_TOTAL;i++){ var s=document.createElement('span'); jBeads.appendChild(s); jSpans.push(s); }
+          var NS='http://www.w3.org/2000/svg';
+          var svg=document.createElementNS(NS,'svg');
+          svg.setAttribute('viewBox','0 0 400 400');
+          svg.setAttribute('role','img');
+          svg.setAttribute('aria-label','何重にもとぐろを巻いた大数珠（384珠）');
+          var defs=document.createElementNS(NS,'defs');
+          defs.innerHTML='<radialGradient id="juzuWood" cx="35%" cy="30%" r="80%">'
+            +'<stop offset="0%" stop-color="#cfa06b"/><stop offset="45%" stop-color="#96683c"/>'
+            +'<stop offset="78%" stop-color="#6e4525"/><stop offset="100%" stop-color="#4c2d16"/></radialGradient>'
+            +'<radialGradient id="juzuGold" cx="35%" cy="30%" r="80%">'
+            +'<stop offset="0%" stop-color="#f6e19a"/><stop offset="50%" stop-color="#cfa93e"/>'
+            +'<stop offset="100%" stop-color="#7d5f1c"/></radialGradient>';
+          svg.appendChild(defs);
+          function mk(tag,attrs){ var el=document.createElementNS(NS,tag); for(var k in attrs) el.setAttribute(k,attrs[k]); return el; }
+          // 台座の円（重厚な地色＋金の縁）
+          svg.appendChild(mk('circle',{cx:200,cy:200,r:197,fill:'#26211a',stroke:'#97803c','stroke-width':2}));
+          svg.appendChild(mk('circle',{cx:200,cy:200,r:190,fill:'none',stroke:'#97803c','stroke-width':1,opacity:.45}));
+          // 同心円の輪：外の輪から順に jSpans へ入れる（タップで外から消える）
+          JUZU_RINGS.forEach(function(ring,ri){
+            var off=ri*0.42 - Math.PI/2;
+            for(var i=0;i<ring.n;i++){
+              var a=off + (i/ring.n)*Math.PI*2;
+              var c=mk('circle',{cx:(200+ring.r*Math.cos(a)).toFixed(1), cy:(200+ring.r*Math.sin(a)).toFixed(1), r:5.4, fill:'url(#juzuWood)', stroke:'rgba(30,18,8,.45)','stroke-width':.6});
+              c.setAttribute('class','bead');
+              svg.appendChild(c); jSpans.push(c);
+            }
+          });
+          // 中心の親珠（金）
+          svg.appendChild(mk('circle',{cx:200,cy:200,r:38,fill:'none',stroke:'#c8a95c','stroke-width':1.4,opacity:.55}));
+          svg.appendChild(mk('circle',{cx:200,cy:200,r:29,fill:'url(#juzuGold)',stroke:'#6f5a26','stroke-width':1.2}));
+          svg.appendChild(mk('circle',{cx:189,cy:188,r:8.5,fill:'#fffbe8',opacity:.38}));
+          jBeads.appendChild(svg);
+          // タップのたびに親珠の上に浮かぶ「南無阿弥陀仏」
+          jNamu=document.createElement('span');
+          jNamu.className='juzu-namu';
+          jNamu.textContent='南無阿弥陀仏';
+          jNamu.setAttribute('aria-hidden','true');
+          jBeads.appendChild(jNamu);
         }
         function juzuRender(){
           if(jCount) jCount.textContent=jc;
@@ -1286,6 +1368,7 @@
           var bead=jSpans[jc];
           jc++;
           if(bead) bead.classList.add('gone');
+          if(jNamu){ jNamu.classList.remove('show'); void jNamu.offsetWidth; jNamu.classList.add('show'); }
           if(jCount){ jCount.classList.remove('bump'); void jCount.offsetWidth; jCount.classList.add('bump'); }
           juzuRender();
         }

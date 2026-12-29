@@ -277,87 +277,6 @@
       }
       @keyframes flicker { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 
-      /* ---------- 線香のお参り体験 ---------- */
-      .senko-play {
-        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-        box-shadow: var(--shadow); padding: 24px; margin-top: 30px;
-      }
-      .senko-play h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--indigo-deep); }
-      .senko-play .how { margin: 0 0 16px; color: var(--ink-soft); font-size: .95rem; }
-      .senko-choose { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-      .senko-choose button {
-        appearance: none; cursor: pointer; font-family: "Shippori Mincho B1", serif; font-weight: 700;
-        background: var(--chip); color: var(--indigo-deep); border: 1px solid transparent;
-        border-radius: 999px; padding: 8px 18px; font-size: 1rem; min-height: 2.75rem;
-      }
-      .senko-choose button:hover { border-color: var(--gold); }
-      .senko-choose button[aria-pressed="true"] { background: var(--indigo-deep); color: #fdfcf6; border-color: var(--indigo-deep); }
-      @media (prefers-color-scheme: dark) { .senko-choose button[aria-pressed="true"] { color: #171a26; background: var(--indigo); border-color: var(--indigo); } }
-      .senko-stage {
-        position: relative; display: flex; flex-direction: column; align-items: center;
-        padding: 118px 16px 26px; background: var(--bg-soft); border-radius: 14px; overflow: hidden;
-      }
-      .smoke { position: absolute; left: 50%; top: 8px; width: 64px; height: 106px; transform: translateX(-50%); opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
-      .senko-stage.lit .smoke { opacity: 1; }
-      .smoke .wisp-static {
-        position: absolute; bottom: 0; left: 50%; width: 22px; height: 92px; transform: translateX(-50%);
-        background: linear-gradient(to top, rgba(185, 185, 195, .5), rgba(185, 185, 195, 0));
-        border-radius: 50%; filter: blur(6px);
-      }
-      .smoke i {
-        position: absolute; bottom: 0; left: 50%; width: 16px; height: 16px; margin-left: -8px;
-        border-radius: 50%; background: radial-gradient(circle, rgba(200, 200, 208, .85), rgba(200, 200, 208, 0) 70%);
-        filter: blur(3px); opacity: 0;
-      }
-      .senko-stage.lit .smoke i { animation: rise 4.5s linear infinite; }
-      .senko-stage.lit .smoke i:nth-child(3) { animation-delay: 1.5s; }
-      .senko-stage.lit .smoke i:nth-child(4) { animation-delay: 3s; }
-      @keyframes rise {
-        0% { transform: translate(0, 0) scale(.6); opacity: 0; }
-        15% { opacity: .9; }
-        100% { transform: translate(14px, -96px) scale(2.4); opacity: 0; }
-      }
-      .stick-wrap { position: relative; z-index: 2; }
-      .stick {
-        width: 42px; height: 148px;
-        background: linear-gradient(180deg, #97795a, #77563a);
-        clip-path: polygon(0 100%, 0 14%, 20% 14%, 20% 0, 40% 0, 40% 14%, 60% 14%, 60% 0, 80% 0, 80% 14%, 100% 14%, 100% 100%);
-        display: flex; align-items: flex-start; justify-content: center;
-      }
-      .stick span {
-        writing-mode: vertical-rl; color: #f6ecd4; font-family: "Shippori Mincho B1", serif;
-        font-weight: 700; letter-spacing: .3em; font-size: 1.05rem; padding-top: 26px;
-      }
-      .tip {
-        position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
-        width: 15px; height: 15px; border-radius: 50%;
-        background: radial-gradient(circle, #fff2bf 0%, #f59e42 55%, rgba(245, 158, 66, 0) 100%);
-        opacity: 0; transition: opacity .6s ease; pointer-events: none;
-      }
-      .senko-stage.lit .tip { opacity: 1; animation: flicker 1.3s ease-in-out infinite; }
-      .censer {
-        position: relative; z-index: 3; width: 200px; max-width: 72%; height: 58px; margin-top: -12px;
-        background: linear-gradient(180deg, #b4502f, #82331f);
-        border-radius: 12px 12px 90px 90px / 12px 12px 58px 58px;
-        box-shadow: var(--shadow);
-      }
-      .censer::before {
-        content: ""; position: absolute; top: -7px; left: 6%; right: 6%; height: 16px;
-        border-radius: 50%; background: #ddd6c4;
-      }
-      .senko-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
-      .senko-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
-      .senko-steps li {
-        background: var(--bg-soft); border-radius: 10px; padding: 10px 16px; font-size: .97rem;
-        opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease;
-      }
-      .senko-steps li.show { opacity: 1; transform: none; }
-      .senko-steps li.final {
-        background: transparent; font-family: "Shippori Mincho B1", serif;
-        color: var(--vermillion); font-weight: 700; text-align: center; font-size: 1.02rem;
-      }
-
-
       /* ---------- スクロールでふんわり現れる ---------- */
       .reveal-on .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
       .reveal-on .reveal.in { opacity: 1; transform: none; }
@@ -421,9 +340,6 @@
       .goods-box img{width:150px;height:150px;object-fit:cover;border-radius:10px;flex:none}
       .goods-box p{margin:0}
       @media (max-width: 560px){.goods-box{flex-direction:column;text-align:center}.goods-box img{width:100%;height:auto;max-height:260px}}
-      .wish-float{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;color:var(--indigo-deep);font-family:"Shippori Mincho B1",serif;font-weight:700;animation:wishrise 6s ease forwards;pointer-events:none;white-space:nowrap}
-      @keyframes wishrise{to{transform:translate(-50%,-110px);opacity:0}}
-      #shakyoCanvas{width:100%;max-width:520px;height:120px;border:1px solid var(--line);border-radius:12px;background:var(--card);touch-action:none;display:block;margin:0 auto}
       .stamp-card{max-width:340px;margin:16px auto;background:#fdf8ec;border:2px solid var(--vermillion);border-radius:8px;padding:22px;text-align:center;color:#26203a}
       .stamp-card .big{font-family:"Shippori Mincho B1",serif;font-size:1.6rem;letter-spacing:.2em;color:var(--vermillion)}
       .mame-area{text-align:center;padding:20px;background:#fff7e6;border:1px solid #e8c87a;border-radius:14px}
@@ -447,7 +363,7 @@
       .sec-head h2 .accent { color: var(--indigo-deep); }
       .sec-head p.lead { font-size: .98rem; }
       .rule { width: 72px; height: 2px; background: var(--gold); border-radius: 0; margin-bottom: 18px; }
-      h3, .mini-card h3, .steps-box h3, .senko-play h3, .message-box h3 { letter-spacing: .05em; }
+      h3, .mini-card h3, .steps-box h3, .message-box h3 { letter-spacing: .05em; }
       /* ナビ：案内板のように静かに */
       nav.local { background: var(--bg); backdrop-filter: none; border-bottom: 3px double var(--gold); }
       nav.local a { border-radius: 2px; font-size: .88rem; letter-spacing: .04em; padding: 7px 10px; }
@@ -457,9 +373,9 @@
       /* 写真・カード：角を落とし、罫で締める */
       figure.photo img, .daily-photo img, .ishi-stage img, .ishi-cell img, #topReward img { border-radius: 4px; border: 1px solid var(--line); }
       figure.photo figcaption { color: var(--ink-soft); letter-spacing: .03em; }
-      .facts li, .mini-card, .steps-box, .sekki-detail, .media-list li, .tv-card, .senko-play, .quiz-q, .bell-wrap, .juzu-card, .message-box, .note-box, .goods-box, .info-table, .stamp-card { border-radius: 6px; }
+      .facts li, .mini-card, .steps-box, .sekki-detail, .media-list li, .tv-card, .quiz-q, .bell-wrap, .juzu-card, .message-box, .note-box, .goods-box, .info-table, .stamp-card { border-radius: 6px; }
       .facts li, .mini-card, .media-list li { box-shadow: none; border-color: var(--line); }
-      .steps-box, .tv-card, .senko-play, .mini-card { box-shadow: 0 4px 14px rgba(28,26,18,.12); }
+      .steps-box, .tv-card, .mini-card { box-shadow: 0 4px 14px rgba(28,26,18,.12); }
       .note-box, .message-box { border: 1px solid var(--line-soft); }
       .facts .num { font-size: 1.32rem; }
       /* ボタン類：大きさと色を抑え、角のある静かな形に */
@@ -468,7 +384,7 @@
       @media (prefers-color-scheme: dark) { .btn { background: var(--indigo); color: #14160f; } .btn.gold { background: var(--gold); color: #14160f; } }
       .map-btns a { border-radius: 4px; padding: 8px 18px; min-height: 2.6rem; font-size: .94rem; letter-spacing: .05em; }
       .bar > div { background: var(--gold); }
-      .guide-steps button, .chips button, .quiz-q button, .senko-choose button { border-radius: 4px; font-size: .92rem; }
+      .guide-steps button, .chips button, .quiz-q button { border-radius: 4px; font-size: .92rem; }
       .guide-steps button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--indigo-deep); }
       @media (prefers-color-scheme: dark) { .guide-steps button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--indigo); color: #14160f; } }
       .senko-types span { border-radius: 4px; border: 1px solid var(--line-soft); }
@@ -481,9 +397,6 @@
       .bell-btn { font-size: 2.3rem; opacity: .92; }
       .bell-wrap { box-shadow: none; }
       .salt-area { border-radius: 6px; border: 1px solid var(--line-soft); }
-      .senko-stage { border-radius: 6px; }
-      .senko-steps li { border-radius: 4px; }
-      #shakyoCanvas { border-radius: 6px; }
       .mame-area { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; }
       .stamp-card { background: var(--card); border: 1px solid var(--gold); color: var(--ink); }
       .stamp-card .big { color: var(--indigo-deep); font-size: 1.35rem; }
@@ -859,30 +772,6 @@
             <a href="https://www.instagram.com/jippouzan_daijouin_official?evlk=bG1uc2o4M3o5M2Ey" target="_blank" rel="noopener">Instagramで見る</a>
           </div>
         </div>
-        <div class="senko-play">
-          <h3>鬼の線香で、お参りをしてみましょう</h3>
-          <p class="how">願いに合う線香を1つ選んで、「火をつける」を押してください。煙が立ちのぼり、お主さんへ願いが届きます。</p>
-          <div class="senko-choose" role="group" aria-label="線香の種類を選ぶ">
-            <button type="button" aria-pressed="true">先祖供養</button>
-            <button type="button" aria-pressed="false">招福除災</button>
-            <button type="button" aria-pressed="false">心願成就</button>
-            <button type="button" aria-pressed="false">世界平和</button>
-          </div>
-          <div class="senko-stage" id="senkoStage">
-            <div class="smoke" aria-hidden="true"><span class="wisp-static"></span><i></i><i></i><i></i></div>
-            <div class="stick-wrap">
-              <div class="tip" aria-hidden="true"></div>
-              <div class="stick"><span id="stickWord">先祖供養</span></div>
-            </div>
-            <div class="censer" aria-hidden="true"></div>
-          </div>
-          <div style="margin:0 0 14px"><label for="wishInput" style="font-weight:700;font-size:.92rem">願いを煙にのせる（任意）</label><input id="wishInput" type="text" maxlength="30" placeholder="例：家族みんなが元気でありますように" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;font-family:inherit"><p style="font-size:.78rem;color:var(--ink-soft);margin:4px 0 0">※入力した文字はこの端末の中だけで表示され、外部へ送信されることはありません。</p></div>
-          <div class="senko-actions">
-            <button class="btn" id="senkoLight" type="button">火をつける</button>
-            <button class="btn ghost" id="senkoReset" type="button" hidden>火を消して、選び直す</button>
-          </div>
-          <ol class="senko-steps" id="senkoSteps" aria-live="polite"></ol>
-        </div>
         <div class="split more">
           <div class="message-box flush">
             <h3>お主さんからのメッセージ</h3>
@@ -911,11 +800,10 @@
       </section>
 
       <section id="taiken">
-        <div class="sec-head"><div class="rule"></div><h2>小さな体験</h2><p class="lead">お寺のことを知るクイズ、なぞり写経、参拝記念カードです。</p></div>
+        <div class="sec-head"><div class="rule"></div><h2>小さな体験</h2><p class="lead">お寺のことを知るクイズと、参拝記念カードです。</p></div>
         <div class="quiz-q"><p><strong>Q1. 108段はなぜ108？</strong></p><button type="button" data-q="0" data-a="0">煩悩の数</button><button type="button" data-q="0" data-a="1">階段職人の名前</button><p class="quiz-a" data-qa="0"></p></div>
         <div class="quiz-q"><p><strong>Q2. お主さんの手足の指は何本？</strong></p><button type="button" data-q="1" data-a="0">5本</button><button type="button" data-q="1" data-a="1">3本</button><p class="quiz-a" data-qa="1"></p></div>
         <div class="quiz-q"><p><strong>Q3. 大数珠は何珠？</strong></p><button type="button" data-q="2" data-a="0">384珠</button><button type="button" data-q="2" data-a="1">108珠</button><p class="quiz-a" data-qa="2"></p></div>
-        <div class="mini-card" style="margin-top:18px;text-align:center"><h3>なぞり写経</h3><p>薄い字を指やマウスでなぞってみてください。</p><canvas id="shakyoCanvas" width="520" height="120"></canvas><br><button type="button" class="btn ghost" id="shakyoReset" style="margin-top:10px">最初から</button></div>
         <div style="text-align:center;margin-top:22px"><button type="button" class="btn" id="stampBtn">参拝記念カードを作る</button><div id="stampOut"></div></div>
       </section>
 
@@ -1172,72 +1060,6 @@
         });
       })();
 
-      /* ---------- 鬼の線香：お参り体験 ---------- */
-      (function () {
-        var stage = document.getElementById('senkoStage');
-        var word = document.getElementById('stickWord');
-        var lightBtn = document.getElementById('senkoLight');
-        var resetBtn = document.getElementById('senkoReset');
-        var stepsEl = document.getElementById('senkoSteps');
-        var chooseBtns = document.querySelectorAll('.senko-choose button');
-        var lit = false;
-        var timers = [];
-
-        var messages = [
-          '線香を一本、やさしく手に取りました。慌てず、力を入れずに。',
-          '息を整えて、お主さんの目を覗き、心の中の願いを一つにまとめます。',
-          '線香の先に、そっと火をつけました。急がず、ゆらさず、折れないように。',
-          '香炉に静かに寝かせて、立ちのぼる煙に願いをのせます。その煙は、ちゃんとお主さんのところまで届きます。',
-          'あとは、お主さんが聞いています。深く案じず、日々を大切に、笑って過ごしてください。'
-        ];
-
-        function clearTimers() {
-          timers.forEach(function (t) { clearTimeout(t); });
-          timers = [];
-        }
-        function extinguish() {
-          lit = false;
-          clearTimers();
-          stage.classList.remove('lit');
-          stepsEl.innerHTML = '';
-          lightBtn.disabled = false;
-          lightBtn.style.opacity = '';
-          lightBtn.textContent = '火をつける';
-          resetBtn.hidden = true;
-        }
-        chooseBtns.forEach(function (b) {
-          b.addEventListener('click', function () {
-            if (lit) extinguish();
-            chooseBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-            b.setAttribute('aria-pressed', 'true');
-            word.textContent = b.textContent;
-          });
-        });
-        lightBtn.addEventListener('click', function () {
-          if (lit) return;
-          lit = true;
-          stage.classList.add('lit');
-          lightBtn.disabled = true;
-          lightBtn.style.opacity = .45;
-          lightBtn.textContent = '火がつきました';
-          resetBtn.hidden = false;
-          stepsEl.innerHTML = '';
-          messages.forEach(function (m, i) {
-            var t = setTimeout(function () {
-              var li = document.createElement('li');
-              li.textContent = m;
-              if (i === messages.length - 1) li.classList.add('final');
-              stepsEl.appendChild(li);
-              requestAnimationFrame(function () {
-                requestAnimationFrame(function () { li.classList.add('show'); });
-              });
-            }, 500 + i * 1300);
-            timers.push(t);
-          });
-        });
-        resetBtn.addEventListener('click', extinguish);
-      })();
-
       /* ---------- 新しい仕掛け ---------- */
       (function(){
         var dayIdx = Math.floor(Date.now()/86400000);
@@ -1392,12 +1214,6 @@
         // stamp card via canvas download + preview
         var sb=document.getElementById('stampBtn');
         if(sb) sb.addEventListener('click',function(){ var d=new Date(); var ds=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'; document.getElementById('stampOut').innerHTML='<div class="stamp-card"><div class="big">参拝記念</div><p>十宝山 大乗院</p><p>'+ds+'</p><p style="font-size:.85rem">大分県宇佐市大字四日市3761</p><button type="button" class="btn gold" id="stampDl">画像として保存する</button></div>'; document.getElementById('stampDl').addEventListener('click',function(){ var c=document.createElement('canvas'); c.width=600; c.height=760; var x=c.getContext('2d'); x.fillStyle='#fdf8ec'; x.fillRect(0,0,600,760); x.strokeStyle='#b23a2a'; x.lineWidth=6; x.strokeRect(24,24,552,712); x.fillStyle='#b23a2a'; x.font='700 64px serif'; x.textAlign='center'; x.fillText('参拝記念',300,200); x.fillStyle='#26203a'; x.font='700 40px serif'; x.fillText('十宝山 大乗院',300,330); x.font='28px sans-serif'; x.fillText(ds,300,450); x.fillText('大分県宇佐市大字四日市3761',300,540); var a=document.createElement('a'); a.download='daijouin-kinen.png'; a.href=c.toDataURL('image/png'); a.click(); }); });
-        // shakyo canvas
-        var cv=document.getElementById('shakyoCanvas');
-        if(cv){ var cx=cv.getContext('2d'); function drawBase(){ cx.clearRect(0,0,cv.width,cv.height); cx.font='700 52px "Shippori Mincho B1",serif'; cx.textAlign='center'; cx.fillStyle='rgba(90,94,110,.28)'; cx.fillText('南無阿弥陀仏',cv.width/2,78); } drawBase(); var drawing=false; function pos(e){ var r=cv.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:(t.clientX-r.left)*(cv.width/r.width), y:(t.clientY-r.top)*(cv.height/r.height)}; } function stroke(e){ if(!drawing) return; e.preventDefault(); var p=pos(e); cx.fillStyle='rgba(178,58,42,.75)'; cx.beginPath(); cx.arc(p.x,p.y,16,0,Math.PI*2); cx.fill(); } cv.addEventListener('pointerdown',function(e){drawing=true; stroke(e);}); cv.addEventListener('pointermove',stroke); window.addEventListener('pointerup',function(){drawing=false;}); document.getElementById('shakyoReset').addEventListener('click',drawBase); }
-        // wish smoke: hook senko light
-        var lb=document.getElementById('senkoLight');
-        if(lb) lb.addEventListener('click',function(){ var w=document.getElementById('wishInput').value.trim(); if(!w) return; var st=document.getElementById('senkoStage'); var f=document.createElement('div'); f.className='wish-float'; f.textContent=w; st.appendChild(f); setTimeout(function(){f.remove();},6500); });
         // manto check interval for buddha
         setInterval(function(){ var btns=document.querySelectorAll('#buddhaGrid button[aria-pressed="true"]'); var mm=document.getElementById('mantoMsg'); var sec=document.getElementById('hondo'); if(btns.length===19){ mm.textContent='満灯 ― 本堂に灯りが満ちました。ありがとうございます。'; sec.style.background='radial-gradient(ellipse at center, rgba(245,185,66,.14), transparent 70%)'; } else { if(mm&&btns.length>0) mm.textContent=btns.length+' / 19 の灯りがともっています'; else if(mm) mm.textContent=''; if(sec) sec.style.background=''; } },400);
       })();
@@ -1405,7 +1221,7 @@
       /* ---------- スクロールでふんわり現れる ---------- */
       (function () {
         var targets = document.querySelectorAll(
-          'section .sec-head, figure.photo, .steps-box, .note-box, .buddha-grid, .senko-play, .message-box, .media-list li, .info-table, .insta, .onushi-words'
+          'section .sec-head, figure.photo, .steps-box, .note-box, .buddha-grid, .message-box, .media-list li, .info-table, .insta, .onushi-words'
         );
         targets.forEach(function (el) { el.classList.add('reveal'); });
         if (!('IntersectionObserver' in window)) {

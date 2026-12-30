@@ -1170,8 +1170,10 @@
           var AC=window.AudioContext||window.webkitAudioContext;
           if(!AC) return;
           if(!bellCtx) bellCtx=new AC();
-          if(bellCtx.state==='suspended') bellCtx.resume();
-          var t=bellCtx.currentTime;
+          // iOS対策: 無音バッファで音声を解放してから鳴らす
+          try{ var ub=bellCtx.createBuffer(1,1,22050), us=bellCtx.createBufferSource(); us.buffer=ub; us.connect(bellCtx.destination); us.start(0); }catch(e){}
+          if(bellCtx.state==='suspended'){ bellCtx.resume(); }
+          var t=bellCtx.currentTime+0.05;
           var master=bellCtx.createGain();
           master.gain.value=0.42;
           master.connect(bellCtx.destination);
